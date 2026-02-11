@@ -1,0 +1,52 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ManyLanguages Platform Documentation",
+    "section": "",
+    "text": "1 Preface\nThe ManyLanguages Platform was developed as part of a large-scale, grant-funded initiative to support multilingual semantic research across diverse linguistic and cultural communities. The core goal of the project is to enable transparent, reproducible, and scalable data collection across many languages, while preserving methodological consistency and local flexibility.\nAt its heart, the grant supports the development of infrastructure for:\n\nCoordinating cross-linguistic data collection\nManaging multilingual stimulus sets and study versions\nSupporting researcher and participant workflows\nDelivering participant feedback\nHarmonizing data across sites and languages\nIntegrating computational models with human data\n\nTo accomplish this, we built a modular experiment management architecture that integrates a study backend (JATOS), a researcher dashboard, participant-facing interfaces, and structured data workflows.\nWhile this platform was initially designed to support multilingual lexical-semantic research, the architecture is intentionally generalizable. The system can be used for:\n\nBehavioral experiments\nSurvey-based research\nNorming studies\nLongitudinal tracking\nCognitive tasks\nMulti-site collaborations\nEducational or intervention studies\n\nIn other words, the ManyLanguages Platform is not limited to a single scientific domain. It is a flexible experiment management infrastructure that can support a wide range of research programs requiring coordinated study deployment, participant management, and reproducible data pipelines.\nThis documentation site provides technical guidance for researchers who wish to:\n\nDevelop studies using JATOS\nDeploy studies through the platform\nManage participants and researcher accounts\nStructure and harmonize data\nContribute to ongoing platform development\n\nOur broader commitment is to open science: transparency, reproducibility, cross-cultural collaboration, and infrastructure that lowers barriers to participation in global research.\nWe hope this platform serves not only the goals of the original grant, but also the broader scientific community.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "installation.html",
+    "href": "installation.html",
+    "title": "2  Installation Guide",
+    "section": "",
+    "text": "2.1 JATOS Local Installation Guide\nThis guide walks you through installing JATOS (Just Another Tool for Online Studies) locally so you can develop and test your study before uploading it to the ManyLanguages Platform.\nJATOS is a lightweight, browser-based experiment server that runs on Java and supports HTML/JavaScript-based studies.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Installation Guide</span>"
+    ]
+  },
+  {
+    "objectID": "installation.html#jatos-local-installation-guide",
+    "href": "installation.html#jatos-local-installation-guide",
+    "title": "2  Installation Guide",
+    "section": "",
+    "text": "2.1.1 System Requirements\nBefore installing JATOS, ensure you have:\n\nJava 11 or newer\n\nWindows, macOS, or Linux\n\nA modern browser (Chrome, Firefox, Edge)\n\nTo check your Java version by typing in a terminal or command prompt: java -version\nIf Java is not installed, download it from: https://adoptium.net/. You can also download a version of JATOS that includes Java bundled with the software.\n\n\n2.1.2 Step 1: Download JATOS\n\nGo to the official JATOS website: https://www.jatos.org/\nClick Download\nDownload the latest stable release (ZIP archive).\n\nYou will get a file like: jatos-3.x.x.zip\n\n\n2.1.3 Step 2: Unzip JATOS\nUnzip the downloaded file to a location on your computer.\nExample:\n\nmacOS/Linux: /Users/yourname/jatos/\nWindows: C:\n\n\nInside the folder you should see:\nstart.sh\nstart.bat\nconf/\nstudy_assets/\n\n\n2.1.4 Step 3: Start JATOS Locally\nNavigate into the unzipped folder.\n\n\n2.1.5 macOS / Linux Terminal:\ncd jatos-3.x.x bash loader.sh start\n\n\n2.1.6 Windows:\nDouble-click: loader.bat\nOr run in Command Prompt: loader.bat start\n\n\n2.1.7 Step 4: Open JATOS in Your Browser\nAfter starting, open: http://localhost:9000\nYou should see the JATOS login screen.\n\n\n2.1.8 Step 5: First-Time Login\nThe default credentials are:\n\nUsername: admin\nPassword: admin\n\n\n\n2.1.9 Step 6: Create a Study\nOnce logged in:\n\nClick Add Study\nAssign components (or upload a precompiled .jzip).\nUpload files into the folders that are created when you click add study.\nRun pilot tests locally - the study will now run entirely on your machine.\n\nWhen you add a component to a study, you need to say where your html file is located. You’ll see a screen like this:\n\nYou will find this folder under /study_assets_root in the same folder as the JATOS unzipped installation.\n\nPut any necessary files in the folder that matches HTML path in your component settings.\nWhen you are done testing:\n\nClick export.\nUpload the .jzip file on the platform when prompted.\n\nIt will help if you test this process on your own computer, as you would need to run pilot tests on our platform multiple times if there are issues with the study.\n\n\n2.1.10 Stopping JATOS\nTo stop the server:\n\nReturn to a terminal/command window\nType in bash loader.sh stop for macOS/Linux and loader.bat stop on Windows.\n\n\n\n2.1.11 Optional: Change Port Number\nIf port 9000 is in use:\n\nOpen: conf/application.conf\nFind: play.server.http.port = 9000\nChange to another port (e.g., 9001)\nRestart JATOS\n\nThen access: http://localhost:9001\n\n\n2.1.12 Best Practices Before Uploading to ManyLanguages\nBefore uploading your study to the platform:\n\nTest all components locally\n\nVerify data output format\n\nConfirm multilingual rendering works correctly\n\nEnsure participant feedback logic executes correctly\n\n\n\n\n2.1.13 Additional Resources\nOfficial documentation:\nhttps://www.jatos.org/Documentation.html",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Installation Guide</span>"
+    ]
+  },
+  {
+    "objectID": "installation.html#local-testing",
+    "href": "installation.html#local-testing",
+    "title": "2  Installation Guide",
+    "section": "2.2 Local Testing",
+    "text": "2.2 Local Testing",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Installation Guide</span>"
+    ]
+  },
+  {
+    "objectID": "installation.html#production",
+    "href": "installation.html#production",
+    "title": "2  Installation Guide",
+    "section": "2.3 Production",
+    "text": "2.3 Production",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Installation Guide</span>"
+    ]
+  }
+]

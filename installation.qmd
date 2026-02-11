@@ -1,0 +1,154 @@
+---
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+# Installation Guide
+
+## JATOS Local Installation Guide
+
+This guide walks you through installing **JATOS (Just Another Tool for
+Online Studies)** locally so you can develop and test your study before
+uploading it to the ManyLanguages Platform.
+
+JATOS is a lightweight, browser-based experiment server that runs on
+Java and supports HTML/JavaScript-based studies.
+
+### System Requirements
+
+Before installing JATOS, ensure you have:
+
+-   Java 11 or newer\
+-   Windows, macOS, or Linux\
+-   A modern browser (Chrome, Firefox, Edge)
+
+To check your Java version by typing in a terminal or command prompt:
+`java -version`
+
+If Java is not installed, download it from: https://adoptium.net/. You
+can also download a version of JATOS that includes Java bundled with the
+software.
+
+### Step 1: Download JATOS
+
+1.  Go to the official JATOS website: https://www.jatos.org/
+2.  Click **Download**
+3.  Download the latest stable release (ZIP archive).
+
+You will get a file like: `jatos-3.x.x.zip`
+
+### Step 2: Unzip JATOS
+
+Unzip the downloaded file to a location on your computer.
+
+Example:
+
+-   macOS/Linux: /Users/yourname/jatos/
+-   Windows: C:\Users\yourname\jatos\
+
+Inside the folder you should see:
+
+```         
+start.sh
+start.bat
+conf/
+study_assets/
+```
+
+### Step 3: Start JATOS Locally
+
+Navigate into the unzipped folder.
+
+### macOS / Linux Terminal:
+
+`cd jatos-3.x.x bash loader.sh start`
+
+### Windows:
+
+Double-click: `loader.bat`
+
+Or run in Command Prompt: `loader.bat start`
+
+### Step 4: Open JATOS in Your Browser
+
+After starting, open: `http://localhost:9000`
+
+You should see the JATOS login screen.
+
+### Step 5: First-Time Login
+
+The default credentials are:
+
+-   Username: admin
+-   Password: admin
+
+### Step 6: Create a Study
+
+Once logged in:
+
+1.  Click **Add Study**
+2.  Assign components (or upload a precompiled `.jzip`).
+3.  Upload files into the folders that are created when you click add
+    study.
+4.  Run pilot tests locally - the study will now run entirely on your
+    machine.
+
+When you add a component to a study, you need to say where your html
+file is located. You'll see a screen like this:
+
+![](images/clipboard-2336660650.png)
+
+You will find this folder under `/study_assets_root` in the same folder
+as the JATOS unzipped installation.
+
+![](images/clipboard-2490577690.png)
+
+Put any necessary files in the folder that matches HTML path in your
+component settings.
+
+When you are done testing:
+
+1.  Click export.
+2.  Upload the `.jzip` file on the platform when prompted.
+
+It will help if you test this process on your own computer, as you would
+need to run pilot tests on our platform multiple times if there are
+issues with the study.
+
+### Stopping JATOS
+
+To stop the server:
+
+-   Return to a terminal/command window
+-   Type in `bash loader.sh stop` for macOS/Linux and `loader.bat stop`
+    on Windows.
+
+### Optional: Change Port Number
+
+If port 9000 is in use:
+
+1.  Open: conf/application.conf
+2.  Find: play.server.http.port = 9000
+3.  Change to another port (e.g., 9001)
+4.  Restart JATOS
+
+Then access: `http://localhost:9001`
+
+### Best Practices Before Uploading to ManyLanguages
+
+Before uploading your study to the platform:
+
+-   Test all components locally\
+-   Verify data output format\
+-   Confirm multilingual rendering works correctly\
+-   Ensure participant feedback logic executes correctly\
+
+### Additional Resources
+
+Official documentation:\
+https://www.jatos.org/Documentation.html
+
+## Local Testing
+
+## Production
