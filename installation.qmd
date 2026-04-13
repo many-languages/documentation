@@ -152,3 +152,111 @@ https://www.jatos.org/Documentation.html
 ## Local Testing
 
 ## Production
+
+This guide assumes you are using a linux server to install the platform. We are using Ubuntu 22.04 LTS on Amazon Lightsail hosted in Germany to be GDPR compliant. 
+
+Minimum requirements:
+
+- 4GB Memory
+- 2 vCPUs
+- 40+ GB storage 
+- 1+ TB transfer
+- Ports 3000, 80, 443, and 5433 available (PostgreSQL uses 5433 on host to avoid conflicts with local PostgreSQL)
+
+You should increase this size the more concurrent expected users you have for experiments. 
+
+### Install Git
+
+Once you connect to the terminal for the server, use the following commands to install git:
+
+```
+sudo apt-get update
+sudo apt-get install git-all
+git version
+```
+
+As long as the last line runs with a version number, you can move onto the next step. 
+
+### Clone the GitHub Repo
+
+Clone the platform repository using:
+
+```
+git clone https://github.com/many-languages/ManyLanguagesPlatform.git
+```
+
+### Install Make
+
+In the terminal, type the following to install make: 
+
+```
+sudo apt install make 
+```
+
+### Install Docker
+
+Docker recommends uninstalling old versions before upgrading using:
+
+```
+ sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+```
+
+Then use the following commands to install docker [pulled from their website](https://docs.docker.com/engine/install/ubuntu/):
+
+```
+# Add Docker's official GPG key:
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+ 
+Then use the following:
+
+```
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Ensure docker is running:
+
+```
+sudo systemctl status docker
+```
+
+If it does not show it is running then use the following to get it started:
+
+```
+sudo systemctl start docker
+```
+
+
+### Install Platform via Docker
+
+```
+cd ManyLanguagesPlatform
+cp .env.example .env
+nano .env
+```
+
+Edit the .env file to include your configuration - you will need to create passwords and a secret key. These should be secure values rather than simple "admin" or "12345" type passwords. We have included configuration for smtp email and/or postmark but you can use many different options (which will require some manual configuration).
+
+Save that file by using `ctrl + X` and `Y` to exit and save. 
+
+
+sudo usermod -aG docker ubuntu
+newgrp docker
+docker ps
+
+make prod
